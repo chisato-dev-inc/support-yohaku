@@ -1,68 +1,529 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>余白(Yohaku) - サポート</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohaku サポート / Support / Assistance / Assistenza / Soporte / 지원</title>
+<style>
+  /* Yohaku は白と黒だけ(アプリの決まりと同じ)。ダークモードでは反転する */
+  :root { --text: #0a0a0a; --muted: #6b6b6b; --bg: #ffffff; --line: #e7e7e8; --card: #f4f4f5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f2f2f2; --muted: #9a9a9a; --bg: #0b0b0c; --line: #2a2a2c; --card: #1c1c1d; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", Meiryo, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+  .mark { width: 44px; height: 44px; border-radius: 10px; background: var(--card); display: block; margin: 0 0 16px; }
+  .eyebrow { color: var(--muted); font-weight: 700; letter-spacing: .08em; font-size: 13px; margin: 0 0 4px; }
+  h1 { font-size: 28px; margin: 0 0 20px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin: 36px 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--text); }
+  nav.lang { font-size: 14px; margin: 0 0 28px; color: var(--muted); }
+  .contact { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--card); font-size: 17px; }
+  .contact a { font-weight: 700; }
+  .note { color: var(--muted); font-size: 14px; }
+  .q { font-weight: 700; margin: 20px 0 4px; }
+  ol { margin: 0 0 12px; padding-left: 1.6em; }
+  code { font-size: .92em; background: var(--card); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* 言語のボタン(今の言語を出し、押すと一覧から選ぶ。iPhone では純正の選択の一覧が出る)。JS が無いときはボタンを出さず、全部の言語を縦に並べる */
+  .langpick { display: none; position: relative; margin: 0 0 28px; }
+  .js .langpick { display: block; position: absolute; top: 40px; right: 22px; margin: 0; }
+  .langpick select { -webkit-appearance: none; appearance: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 38px 7px 16px; cursor: pointer; }
+  .langpick::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 2px solid var(--text); border-bottom: 2px solid var(--text); transform: rotate(45deg); pointer-events: none; }
+  section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
+  .js section { display: none; }
+  .js section.on { display: block; border-top: 0; margin-top: 0; padding-top: 0; }
+</style>
 </head>
 <body>
-  <h1>余白(Yohaku)</h1>
-  <p class="sub">サポートページ</p>
+  <div class="wrap">
+    <!-- アイコンと同じ形(下が満ちた丸) -->
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" style="fill: var(--card)"/><circle cx="50" cy="50" r="31" style="fill: none; stroke: var(--muted); stroke-width: 2"/><path d="M19.7 56.7A31 31 0 0 0 80.3 56.7Z" style="fill: var(--text)"/></svg>
+    <label class="langpick"><select id="lang" aria-label="Language / 言語"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="ko" lang="ko">한국어</option></select></label>
 
-  <p>「余白」は、使った額ではなく<strong>残っている余白</strong>を主役にした、家計簿とサブスク管理のアプリです。</p>
+    <section data-lang="ja" lang="ja">
+      <p class="eyebrow">Yohaku</p>
+      <h1>サポート</h1>
 
-  <h2>お問い合わせ</h2>
-  <p>
-    ご意見・ご要望・不具合のご報告は、下記のメールアドレスまでご連絡ください。
-    お返事までに数日いただくことがあります。
-    <br>
-    <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a>
-  </p>
-  <p>不具合のご報告には、アプリのバージョン(設定の一番下に表示されます)と、お使いの iPhone の機種・iOS のバージョンを添えていただけると、原因を調べやすくなります。</p>
+      <p>Yohaku(使った額ではなく、残っている余白を主役にした、家計簿とサブスク管理のアプリ)をご利用いただきありがとうございます。ご質問・不具合のご報告・ご要望は、下記までお気軽にご連絡ください。</p>
 
-  <h2>よくある質問</h2>
+      <div class="contact">
+        お問い合わせ: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">返信までに数日いただく場合があります。アプリの「設定」→「アプリ情報」→「フィードバックを送信」からも送れます。</span>
+      </div>
 
-  <p class="faq-q">Q. データはどこに保存されますか?</p>
-  <p>記録・サブスク・棚などのデータは、すべてお使いの iPhone の中にだけ保存されます。開発者のサーバーには送信されません。そのため、機種変更やアプリの削除の前に、バックアップを書き出しておくことをおすすめします。</p>
+      <h2>よくある質問</h2>
 
-  <p class="faq-q">Q. バックアップと復元のしかたは?</p>
-  <p>設定 →「バックアップと復元」から、「バックアップを書き出す」でファイルを1つ作り、「ファイル」App や iCloud Drive などに保存できます。復元は、同じ画面の「バックアップから復元」でそのファイルを選びます。復元すると、今のデータはすべてファイルの内容に置き換わります(復元の直前に、今のデータの控えを自動で取ります)。</p>
+      <p class="q">Q. データはどこに保存されますか？</p>
+      <p>記録・サブスク・固定収支・棚・貯金などのデータは、すべてお使いの iPhone の中にだけ保存されます。開発者のサーバーには送信されません。機種変更やアプリの削除の前に、バックアップを書き出しておくことをおすすめします。</p>
 
-  <p class="faq-q">Q. 機種変更のとき、記録は移りますか?</p>
-  <p>次の2通りの方法があります。</p>
-  <p>① iPhone ごと移す: iCloud バックアップや「クイックスタート」で新しい iPhone へ移すと、ふつうはアプリの記録も一緒に移ります。</p>
-  <p>② ファイルで持っていく: 今の iPhone で、設定 →「バックアップと復元」→「バックアップを書き出す」でファイルを作り、AirDrop や iCloud Drive で新しい iPhone へ送ります。新しい iPhone で余白を開き、同じ画面の「バックアップから復元」でそのファイルを選んでください。</p>
+      <p class="q">Q. バックアップと復元のしかたは？</p>
+      <p>「設定」→「バックアップと復元」→「バックアップを書き出す」でファイルを1つ作り、「ファイル」App や iCloud Drive などに保存できます。復元は、同じ画面の「バックアップから復元」でそのファイルを選びます。</p>
+      <p>復元すると、今のデータはすべてファイルの内容に置き換わります(復元の直前に、今のデータの控えを自動で取ります)。</p>
 
-  <p class="faq-q">Q. Pro でできることは?</p>
-  <p>Pro では、家計簿を複数使う、外観のテーマ(ダーク・自動)を変える、月次の一枚を画像として書き出して共有する、円以外の通貨の記号を使う、記録を CSV ファイルで書き出す、時給か月給を入れて棚の金額を働いた時間で見る、ホーム画面のウィジェットで今月の余白を見る(iOS 17 以降)(どちらも 1.2 から)、ことができます。ほかの機能は無料で使えます。料金は、アプリ内のプランの画面に表示されます(月額プランと買い切りプランがあります)。</p>
+      <p class="q">Q. 機種変更のとき、記録は移りますか？</p>
+      <p>次の2通りの方法があります。</p>
+      <p>・iPhone ごと移す: iCloud バックアップや「クイックスタート」で新しい iPhone へ移すと、ふつうはアプリの記録も一緒に移ります。<br>
+      ・ファイルで持っていく: 今の iPhone でバックアップを書き出し、AirDrop や iCloud Drive で新しい iPhone へ送ります。新しい iPhone の Yohaku で「バックアップから復元」を押し、そのファイルを選んでください。</p>
 
-  <p class="faq-q">Q. 月額プランの解約のしかたは?</p>
-  <p>iPhone の「設定」→ 一番上の自分の名前 →「サブスクリプション」→「余白」から、いつでも解約できます。解約しても、期間の終わりまでは Pro を使えます。アプリを削除しただけでは解約されません。解約後も、これまでに登録した家計簿・記録はそのまま読めます(新しく追加できなくなるものがあります)。</p>
+      <p class="q">Q. 棚の判断日の通知が届きません</p>
+      <p>「設定」→「通知」の「棚の判断日に通知」がオンか、iPhone の「設定」→「通知」→「Yohaku」で通知が許可されているかを確かめてください。通知が無くても、判断の日がきたものは棚の一番上に出ます。</p>
 
-  <p class="faq-q">Q. 購入したのに Pro にならない・機種変更したら Pro が消えた</p>
-  <p>設定 → Pro の画面にある「購入を復元」を押してください。購入時と同じ Apple ID でサインインしていれば、Pro が戻ります。</p>
+      <p class="q">Q. ショートカットやアクションボタンから記録できますか？</p>
+      <p>iPhone の「ショートカット」App で、アクション「URLを開く」に <code>yohaku:///add</code> と入れたショートカットを作ると、そこから記録の画面を開けます。<code>yohaku:///shelf-item</code> にすると「棚に追加」が開きます。</p>
+      <p>作ったショートカットは、アクションボタン(対応機種のみ)や、iPhone の「設定」→「アクセシビリティ」→「タッチ」→「背面タップ」にも割り当てられます。</p>
 
-  <p class="faq-q">Q. 判断日の通知が届きません</p>
-  <p>設定 →「棚の通知」で「判断日に知らせる」がオンか、iPhone の「設定」→「通知」→「余白」で通知が許可されているかをご確認ください。通知が無くても、アプリを開くと「判断の日がきた」が棚の一番上に出ます。</p>
+      <p class="q">Q. 通販アプリや Safari の共有ボタンから、棚に入れられますか？</p>
+      <p>「ショートカット」App で、共有ボタンから使えるショートカットを1つ作ると入れられます。</p>
+      <ol>
+        <li>新しいショートカットを作り、「i」を押して「共有シートに表示」をオンにします。受け入れる入力は「URL」と「テキスト」にします。</li>
+        <li>アクション「URLエンコード」を足し、入力に「ショートカットの入力」を選びます。</li>
+        <li>アクション「URLを開く」を足し、中身を <code>yohaku:///shelf-item?url=</code> にして、そのすぐ後ろに手順2の結果を並べます。</li>
+        <li>名前を付けて保存します。あとは共有ボタンからこのショートカットを選ぶと、商品ページの URL が入った「棚に追加」が開きます。</li>
+      </ol>
+      <p>品名は入らないので、開いた画面で打ってください。</p>
 
-  <p class="faq-q">Q. ショートカットやアクションボタンから記録できますか?</p>
-  <p>iPhone の「ショートカット」App で、アクション「URLを開く」に <code>yohaku:///add</code> と入れたショートカットを作ると、そこから「記録する」の画面を開けます。作ったショートカットは、アクションボタン(対応機種のみ)や、iPhone の「設定」→「アクセシビリティ」→「タッチ」→「背面タップ」にも割り当てられます。<code>yohaku:///shelf-item</code> にすると「棚に追加」が開きます。Siri に話しかけて記録することには、まだ対応していません。</p>
+      <p class="q">Q. 銀行口座やクレジットカードと連携できますか？</p>
+      <p>連携は行いません。すべて手入力で、データは端末の中にのみ保存されます。</p>
 
-  <p class="faq-q">Q. 通販アプリや Safari の共有ボタンから、棚に入れられますか?</p>
-  <p>入れられます。iPhone の「ショートカット」App で、共有ボタンから使えるショートカットを1つ作ってください。</p>
-  <ol>
-    <li>「ショートカット」App で「＋」を押して新しいショートカットを作り、右上の「i」を押して「共有シートに表示」をオンにします。受け入れる入力は「URL」と「テキスト」にします。</li>
-    <li>アクション「URLエンコード」を足し、入力に「ショートカットの入力」を選びます。</li>
-    <li>アクション「URLを開く」を足し、中身を <code>yohaku:///shelf-item?url=</code> にして、そのすぐ後ろに、手順2の結果(URLエンコードされたテキスト)を並べます。</li>
-    <li>名前を付けて保存します。あとは Amazon・楽天・メルカリのアプリや Safari の共有ボタンを押して、このショートカットを選ぶだけで、商品ページの URL が入った「棚に追加」が開きます。</li>
-  </ol>
-  <p>品名は入りません。開いた画面で品名を打ってください(キーボードが最初から出ています)。通販アプリの共有は「Amazon.co.jp: 品名 https://…」のように説明文がついた形で渡されることが多いですが、そのままで構いません。余白が中の URL を取り出して開きます。なお、ショートカット自体はアプリの外で動くもので、余白は通信しません。</p>
+      <p class="q">Q. Yohaku Pro とは？</p>
+      <p>月額のサブスクリプションか買い切りで購入すると、次の機能が使えます。購入は、アプリの「設定」の一番上の「Yohaku Pro」から行えます。</p>
+      <p>・家計簿を何冊でも作る<br>
+      ・統計<br>
+      ・カテゴリ別の余白<br>
+      ・ホーム画面とロック画面のウィジェット<br>
+      ・CSV の書き出し<br>
+      ・棚の金額を働いた時間で見る</p>
 
-  <p class="faq-q">Q. 銀行口座やクレジットカードと連携できますか?</p>
-  <p>連携は行いません。すべて手入力で、データは端末内にのみ保存されます。</p>
+      <p class="q">Q. 購入を復元したい</p>
+      <p>「設定」→「Yohaku Pro」→「購入を復元」から、いつでも復元できます。購入したときと同じ Apple のアカウントでサインインしてください。</p>
 
-  <nav><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="tokusho.html">特定商取引法に基づく表記</a></nav>
-  <footer>&copy; 2026 余白(Yohaku)</footer>
+      <p class="q">Q. 月額プランを解約したい</p>
+      <p>「設定」→「Yohaku Pro」→「サブスクリプションを管理」か、iPhone の「設定」→ 自分の名前 →「サブスクリプション」から解約できます。期間が終わる24時間以上前に解約すると、次の更新は行われません。アプリを削除しただけでは解約されません。</p>
+      <p>解約しても、期間の終わりまでは Pro を使えます。そのあとも、これまでの記録はそのまま読めます。</p>
+    </section>
+
+    <section data-lang="en" lang="en">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Support</h1>
+
+      <p>Thank you for using Yohaku, a budget and subscription tracker that puts what you have left, not what you spent, front and center. For questions, bug reports, or requests, please contact us at the address below.</p>
+
+      <div class="contact">
+        Contact: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">It may take a few days to reply. You can also write to us from Settings → About → Send Feedback in the app.</span>
+      </div>
+
+      <h2>FAQ</h2>
+
+      <p class="q">Where is my data stored?</p>
+      <p>Your entries, subscriptions, fixed income and costs, shelf, savings, and other data are stored only on your iPhone. Nothing is sent to the developer’s servers. We recommend exporting a backup before you switch iPhones or delete the app.</p>
+
+      <p class="q">How do I back up and restore?</p>
+      <p>Go to Settings → Backup &amp; Restore → Export Backup to create a single file, then save it to the Files app, iCloud Drive, or anywhere you like. To restore, choose Restore from Backup on the same screen and select the file.</p>
+      <p>Restoring replaces all your current data with the contents of the file. A copy of your current data is made automatically just before.</p>
+
+      <p class="q">Will my records move to a new iPhone?</p>
+      <p>There are two ways:</p>
+      <p>• Move everything: if you set up your new iPhone with an iCloud backup or Quick Start, your records normally move along with the app.<br>
+        • Use a file: export a backup on your current iPhone and send it to the new one with AirDrop or iCloud Drive. In Yohaku on the new iPhone, choose Restore from Backup and select the file.</p>
+
+      <p class="q">I don’t get notifications for shelf decision dates</p>
+      <p>Make sure Notify on Shelf Decision Dates is on in Settings → Notifications, and that notifications are allowed in the iPhone Settings app → Notifications → Yohaku. Even without notifications, items that are due appear at the top of the shelf.</p>
+
+      <p class="q">Can I record from Shortcuts or the Action button?</p>
+      <p>Yes. In the Shortcuts app, create a shortcut that opens the URL <code>yohaku:///add</code> to go straight to the new entry screen. Use <code>yohaku:///shelf-item</code> to open Add to Shelf.</p>
+      <p>You can assign the shortcut to the Action button (on supported models) or to Back Tap in the iPhone Settings app → Accessibility → Touch.</p>
+
+      <p class="q">Can I add items to the shelf from the share button in Safari or shopping apps?</p>
+      <p>Yes, with a shortcut made in the Shortcuts app.</p>
+      <ol>
+        <li>Create a new shortcut and set it to appear in the share sheet. Let it accept URLs and text.</li>
+        <li>Add the action that URL-encodes text, and use the shortcut input as its input.</li>
+        <li>Add the action that opens a URL. Enter <code>yohaku:///shelf-item?url=</code> followed directly by the result of step 2.</li>
+        <li>Name and save it. When you choose this shortcut from the share button, Add to Shelf opens with the product page’s URL filled in.</li>
+      </ol>
+      <p>The item name isn’t filled in, so please type it on that screen.</p>
+
+      <p class="q">Can I connect a bank account or credit card?</p>
+      <p>No. Everything is entered by hand, and your data is stored only on your device.</p>
+
+      <p class="q">What is Yohaku Pro?</p>
+      <p>Yohaku Pro is available as a monthly subscription or a one-time purchase. You can buy it from Yohaku Pro at the top of Settings. It includes:</p>
+      <p>• Unlimited ledgers<br>
+        • Stats<br>
+        • Left by Category<br>
+        • Home Screen and Lock Screen widgets<br>
+        • CSV export<br>
+        • Shelf prices shown as time at work</p>
+
+      <p class="q">How do I restore my purchase?</p>
+      <p>Go to Settings → Yohaku Pro → Restore Purchases. Sign in with the same Apple Account you used for the purchase.</p>
+
+      <p class="q">How do I cancel the monthly plan?</p>
+      <p>Go to Settings → Yohaku Pro → Manage Subscription, or open the iPhone Settings app → your name → Subscriptions. If you cancel at least 24 hours before the end of the current period, it won’t renew. Deleting the app doesn’t cancel the plan.</p>
+      <p>You can keep using Pro until the period ends. After that, you can still read all your existing records.</p>
+    </section>
+
+    <section data-lang="fr" lang="fr">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Assistance</h1>
+
+      <p>Merci d’utiliser Yohaku, une app de budget et de suivi des abonnements qui met en avant ce qu’il vous reste plutôt que ce que vous avez dépensé. Pour toute question, tout signalement de bug ou toute suggestion, écrivez-nous à l’adresse ci-dessous.</p>
+
+      <div class="contact">
+        Contact : <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">La réponse peut prendre quelques jours. Vous pouvez aussi nous écrire depuis Réglages → À propos → Envoyer un avis dans l’app.</span>
+      </div>
+
+      <h2>Questions fréquentes</h2>
+
+      <p class="q">Où mes données sont-elles enregistrées ?</p>
+      <p>Vos opérations, abonnements, revenus et charges fixes, votre étagère, votre épargne et vos autres données sont enregistrés uniquement sur votre iPhone. Rien n’est envoyé aux serveurs du développeur. Nous vous conseillons d’exporter une sauvegarde avant de changer d’iPhone ou de supprimer l’app.</p>
+
+      <p class="q">Comment sauvegarder et restaurer mes données ?</p>
+      <p>Allez dans Réglages → Sauvegarde et restauration → Exporter une sauvegarde pour créer un fichier unique, puis enregistrez-le dans l’app Fichiers, iCloud Drive ou ailleurs. Pour restaurer, choisissez Restaurer une sauvegarde sur le même écran et sélectionnez le fichier.</p>
+      <p>La restauration remplace toutes vos données actuelles par le contenu du fichier. Une copie de vos données actuelles est faite automatiquement juste avant.</p>
+
+      <p class="q">Mes données seront-elles transférées sur un nouvel iPhone ?</p>
+      <p>Il y a deux façons de faire :</p>
+      <p>• Tout transférer : si vous configurez votre nouvel iPhone avec une sauvegarde iCloud ou Démarrage rapide, vos données sont normalement transférées avec l’app.<br>
+        • Utiliser un fichier : exportez une sauvegarde sur votre iPhone actuel et envoyez-la vers le nouveau avec AirDrop ou iCloud Drive. Dans Yohaku sur le nouvel iPhone, choisissez Restaurer une sauvegarde et sélectionnez le fichier.</p>
+
+      <p class="q">Je ne reçois pas les notifications des dates de décision</p>
+      <p>Vérifiez que « Notifier aux dates de décision de l’étagère » est activé dans Réglages → Notifications, et que les notifications sont autorisées dans l’app Réglages de l’iPhone → Notifications → Yohaku. Même sans notification, les articles arrivés à leur date s’affichent en haut de l’étagère.</p>
+
+      <p class="q">Puis-je saisir une opération depuis Raccourcis ou le bouton Action ?</p>
+      <p>Oui. Dans l’app Raccourcis, créez un raccourci qui ouvre l’URL <code>yohaku:///add</code> pour accéder directement à l’écran de saisie. Avec <code>yohaku:///shelf-item</code>, c’est « Ajouter à l’étagère » qui s’ouvre.</p>
+      <p>Vous pouvez associer ce raccourci au bouton Action (sur les modèles compatibles) ou au toucher du dos de l’appareil, dans l’app Réglages de l’iPhone → Accessibilité → Toucher.</p>
+
+      <p class="q">Puis-je ajouter un article à l’étagère depuis le bouton de partage de Safari ou d’une app d’achat ?</p>
+      <p>Oui, avec un raccourci créé dans l’app Raccourcis.</p>
+      <ol>
+        <li>Créez un raccourci et affichez-le dans la feuille de partage. Acceptez les URL et le texte en entrée.</li>
+        <li>Ajoutez l’action qui encode un texte au format URL, avec l’entrée du raccourci comme entrée.</li>
+        <li>Ajoutez l’action qui ouvre une URL. Saisissez <code>yohaku:///shelf-item?url=</code>, suivi directement du résultat de l’étape 2.</li>
+        <li>Nommez-le et enregistrez-le. Quand vous choisissez ce raccourci depuis le bouton de partage, « Ajouter à l’étagère » s’ouvre avec l’URL de la page du produit.</li>
+      </ol>
+      <p>Le nom de l’article n’est pas rempli : saisissez-le sur cet écran.</p>
+
+      <p class="q">Puis-je connecter un compte bancaire ou une carte de crédit ?</p>
+      <p>Non. Tout est saisi à la main et vos données sont enregistrées uniquement sur votre appareil.</p>
+
+      <p class="q">Qu’est-ce que Yohaku Pro ?</p>
+      <p>Yohaku Pro est disponible en abonnement mensuel ou en achat unique. Vous pouvez l’acheter depuis Yohaku Pro, en haut des Réglages. Il comprend :</p>
+      <p>• Carnets illimités<br>
+        • Statistiques<br>
+        • Reste par catégorie<br>
+        • Widgets pour l’écran d’accueil et l’écran verrouillé<br>
+        • Export CSV<br>
+        • Prix de l’étagère affichés en temps de travail</p>
+
+      <p class="q">Comment restaurer mon achat ?</p>
+      <p>Allez dans Réglages → Yohaku Pro → Restaurer les achats. Connectez-vous avec le compte Apple utilisé lors de l’achat.</p>
+
+      <p class="q">Comment résilier l’abonnement mensuel ?</p>
+      <p>Allez dans Réglages → Yohaku Pro → Gérer l’abonnement, ou ouvrez l’app Réglages de l’iPhone → votre nom → Abonnements. Si vous résiliez au moins 24 heures avant la fin de la période en cours, l’abonnement ne sera pas renouvelé. Supprimer l’app ne résilie pas l’abonnement.</p>
+      <p>Vous pouvez utiliser Pro jusqu’à la fin de la période. Ensuite, vous pouvez toujours consulter toutes vos données existantes.</p>
+    </section>
+
+    <section data-lang="de" lang="de">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Support</h1>
+
+      <p>Danke, dass du Yohaku nutzt – eine App für Haushaltsbuch und Abos, die zeigt, was dir noch bleibt, statt was du ausgegeben hast. Bei Fragen, Fehlern oder Wünschen schreib uns gern an die Adresse unten.</p>
+
+      <div class="contact">
+        Kontakt: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">Die Antwort kann ein paar Tage dauern. Du kannst uns auch in der App unter Einstellungen → Über die App → Feedback senden schreiben.</span>
+      </div>
+
+      <h2>Häufige Fragen</h2>
+
+      <p class="q">Wo werden meine Daten gespeichert?</p>
+      <p>Deine Einträge, Abos, fixen Einnahmen und Kosten, dein Regal, deine Sparziele und alle anderen Daten werden nur auf deinem iPhone gespeichert. Nichts wird an Server des Entwicklers gesendet. Exportiere am besten eine Sicherung, bevor du das iPhone wechselst oder die App löschst.</p>
+
+      <p class="q">Wie sichere ich meine Daten und stelle sie wieder her?</p>
+      <p>Öffne Einstellungen → Sicherung &amp; Wiederherstellung → Sicherung exportieren. Es entsteht eine einzelne Datei, die du in der App „Dateien“, in iCloud Drive oder anderswo speichern kannst. Zum Wiederherstellen wähle auf demselben Bildschirm „Aus Sicherung wiederherstellen“ und dann die Datei.</p>
+      <p>Dabei werden alle aktuellen Daten durch den Inhalt der Datei ersetzt. Kurz davor wird automatisch eine Kopie deiner aktuellen Daten angelegt.</p>
+
+      <p class="q">Werden meine Daten auf ein neues iPhone übertragen?</p>
+      <p>Es gibt zwei Wege:</p>
+      <p>• Alles übertragen: Wenn du das neue iPhone mit einem iCloud-Backup oder dem Schnellstart einrichtest, werden deine Daten normalerweise mit der App übertragen.<br>
+        • Per Datei: Exportiere auf dem jetzigen iPhone eine Sicherung und sende sie per AirDrop oder iCloud Drive an das neue. Wähle dort in Yohaku „Aus Sicherung wiederherstellen“ und dann die Datei.</p>
+
+      <p class="q">Ich bekomme keine Mitteilungen zum Entscheidungstag</p>
+      <p>Prüfe, ob in Einstellungen → Mitteilungen die Option „Am Entscheidungstag im Regal benachrichtigen“ eingeschaltet ist und ob Mitteilungen in der iPhone-App „Einstellungen“ → Mitteilungen → Yohaku erlaubt sind. Auch ohne Mitteilung stehen fällige Artikel ganz oben im Regal.</p>
+
+      <p class="q">Kann ich Einträge über Kurzbefehle oder die Aktionstaste erfassen?</p>
+      <p>Ja. Erstelle in der App „Kurzbefehle“ einen Kurzbefehl, der die URL <code>yohaku:///add</code> öffnet. Damit kommst du direkt zum neuen Eintrag. Mit <code>yohaku:///shelf-item</code> öffnet sich „Ins Regal“.</p>
+      <p>Den Kurzbefehl kannst du der Aktionstaste (auf unterstützten Modellen) zuweisen oder dem Tippen auf die Rückseite, in der iPhone-App „Einstellungen“ → Bedienungshilfen → Tippen.</p>
+
+      <p class="q">Kann ich Artikel über die Teilen-Taste in Safari oder Shopping-Apps ins Regal legen?</p>
+      <p>Ja, mit einem Kurzbefehl aus der App „Kurzbefehle“.</p>
+      <ol>
+        <li>Erstelle einen neuen Kurzbefehl und lass ihn im Share-Sheet anzeigen. Als Eingabe akzeptiert er URLs und Text.</li>
+        <li>Füge die Aktion hinzu, die Text URL-codiert, und verwende die Kurzbefehleingabe als Eingabe.</li>
+        <li>Füge die Aktion hinzu, die eine URL öffnet. Gib <code>yohaku:///shelf-item?url=</code> ein und direkt dahinter das Ergebnis aus Schritt 2.</li>
+        <li>Benenne und sichere ihn. Wenn du den Kurzbefehl über die Teilen-Taste wählst, öffnet sich „Ins Regal“ mit der URL der Produktseite.</li>
+      </ol>
+      <p>Der Name des Artikels wird nicht übernommen. Gib ihn dort selbst ein.</p>
+
+      <p class="q">Kann ich ein Bankkonto oder eine Kreditkarte verbinden?</p>
+      <p>Nein. Du gibst alles von Hand ein, und deine Daten werden nur auf deinem Gerät gespeichert.</p>
+
+      <p class="q">Was ist Yohaku Pro?</p>
+      <p>Yohaku Pro gibt es als Monatsabo oder als Einmalkauf. Du kannst es oben in den Einstellungen unter Yohaku Pro kaufen. Enthalten sind:</p>
+      <p>• Unbegrenzt viele Haushaltsbücher<br>
+        • Statistik<br>
+        • Übrig nach Kategorie<br>
+        • Widgets für Home- und Sperrbildschirm<br>
+        • CSV-Export<br>
+        • Regalpreise als Arbeitszeit</p>
+
+      <p class="q">Wie stelle ich meinen Kauf wieder her?</p>
+      <p>Öffne Einstellungen → Yohaku Pro → Käufe wiederherstellen. Melde dich mit demselben Apple Account an, mit dem du gekauft hast.</p>
+
+      <p class="q">Wie kündige ich das Monatsabo?</p>
+      <p>Öffne Einstellungen → Yohaku Pro → Abo verwalten, oder die iPhone-App „Einstellungen“ → dein Name → Abonnements. Wenn du mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst, verlängert es sich nicht. Das Löschen der App kündigt das Abo nicht.</p>
+      <p>Du kannst Pro bis zum Ende des Zeitraums nutzen. Danach kannst du alle bisherigen Einträge weiterhin lesen.</p>
+    </section>
+
+    <section data-lang="it" lang="it">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Assistenza</h1>
+
+      <p>Grazie per usare Yohaku, un’app per il budget e gli abbonamenti che mette in primo piano quanto ti resta, non quanto hai speso. Per domande, segnalazioni di problemi o richieste, scrivici all’indirizzo qui sotto.</p>
+
+      <div class="contact">
+        Contatto: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">La risposta può richiedere qualche giorno. Puoi scriverci anche dall’app, da Impostazioni → Informazioni → Invia feedback.</span>
+      </div>
+
+      <h2>Domande frequenti</h2>
+
+      <p class="q">Dove vengono salvati i miei dati?</p>
+      <p>Voci, abbonamenti, entrate e spese fisse, scaffale, risparmi e tutti gli altri dati vengono salvati solo sul tuo iPhone. Nulla viene inviato ai server dello sviluppatore. Ti consigliamo di esportare un backup prima di cambiare iPhone o eliminare l’app.</p>
+
+      <p class="q">Come faccio il backup e il ripristino?</p>
+      <p>Vai in Impostazioni → Backup e ripristino → Esporta backup per creare un unico file, poi salvalo nell’app File, in iCloud Drive o dove preferisci. Per ripristinare, scegli Ripristina da backup nella stessa schermata e seleziona il file.</p>
+      <p>Il ripristino sostituisce tutti i dati attuali con il contenuto del file. Subito prima viene creata automaticamente una copia dei dati attuali.</p>
+
+      <p class="q">I miei dati passano a un nuovo iPhone?</p>
+      <p>Ci sono due modi:</p>
+      <p>• Trasferire tutto: se configuri il nuovo iPhone con un backup iCloud o con Inizia subito, di solito i dati passano insieme all’app.<br>
+        • Usare un file: esporta un backup sull’iPhone attuale e invialo a quello nuovo con AirDrop o iCloud Drive. In Yohaku sul nuovo iPhone scegli Ripristina da backup e seleziona il file.</p>
+
+      <p class="q">Non ricevo le notifiche dei giorni di decisione</p>
+      <p>Controlla che «Avvisa nei giorni di decisione dello scaffale» sia attivo in Impostazioni → Notifiche e che le notifiche siano consentite nell’app Impostazioni dell’iPhone → Notifiche → Yohaku. Anche senza notifiche, gli articoli arrivati al giorno di decisione compaiono in cima allo scaffale.</p>
+
+      <p class="q">Posso registrare da Comandi Rapidi o dal tasto Azione?</p>
+      <p>Sì. Nell’app Comandi Rapidi crea un comando che apre l’URL <code>yohaku:///add</code> per andare subito alla schermata della nuova voce. Con <code>yohaku:///shelf-item</code> si apre «Aggiungi allo scaffale».</p>
+      <p>Puoi assegnare il comando al tasto Azione (sui modelli compatibili) o al tocco posteriore, nell’app Impostazioni dell’iPhone → Accessibilità → Tocco.</p>
+
+      <p class="q">Posso aggiungere articoli allo scaffale dal pulsante di condivisione di Safari o delle app di shopping?</p>
+      <p>Sì, con un comando creato nell’app Comandi Rapidi.</p>
+      <ol>
+        <li>Crea un nuovo comando e mostralo nel foglio di condivisione. Fai in modo che accetti URL e testo.</li>
+        <li>Aggiungi l’azione che codifica un testo come URL e usa come input l’input del comando.</li>
+        <li>Aggiungi l’azione che apre un URL. Inserisci <code>yohaku:///shelf-item?url=</code> e subito dopo il risultato del passaggio 2.</li>
+        <li>Dagli un nome e salvalo. Quando scegli questo comando dal pulsante di condivisione, «Aggiungi allo scaffale» si apre con l’URL della pagina del prodotto.</li>
+      </ol>
+      <p>Il nome dell’articolo non viene compilato: scrivilo in quella schermata.</p>
+
+      <p class="q">Posso collegare un conto bancario o una carta di credito?</p>
+      <p>No. Tutto viene inserito a mano e i dati vengono salvati solo sul tuo dispositivo.</p>
+
+      <p class="q">Che cos’è Yohaku Pro?</p>
+      <p>Yohaku Pro è disponibile come abbonamento mensile o acquisto unico. Puoi acquistarlo da Yohaku Pro, in cima alle Impostazioni. Include:</p>
+      <p>• Registri illimitati<br>
+        • Statistiche<br>
+        • Disponibile per categoria<br>
+        • Widget per la schermata Home e di blocco<br>
+        • Esportazione CSV<br>
+        • Prezzi dello scaffale come tempo di lavoro</p>
+
+      <p class="q">Come ripristino l’acquisto?</p>
+      <p>Vai in Impostazioni → Yohaku Pro → Ripristina acquisti. Accedi con lo stesso Apple Account usato per l’acquisto.</p>
+
+      <p class="q">Come disdico l’abbonamento mensile?</p>
+      <p>Vai in Impostazioni → Yohaku Pro → Gestisci abbonamento, oppure apri l’app Impostazioni dell’iPhone → il tuo nome → Abbonamenti. Se disdici almeno 24 ore prima della fine del periodo in corso, non verrà rinnovato. Eliminare l’app non disdice l’abbonamento.</p>
+      <p>Puoi usare Pro fino alla fine del periodo. Dopo, puoi comunque leggere tutti i dati già registrati.</p>
+    </section>
+
+    <section data-lang="es" lang="es">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Soporte</h1>
+
+      <p>Gracias por usar Yohaku, una app de presupuesto y suscripciones que destaca lo que te queda, no lo que has gastado. Si tienes preguntas, quieres informar de un error o tienes alguna sugerencia, escríbenos a la dirección de abajo.</p>
+
+      <div class="contact">
+        Contacto: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">La respuesta puede tardar unos días. También puedes escribirnos desde la app, en Ajustes → Información → Enviar comentarios.</span>
+      </div>
+
+      <h2>Preguntas frecuentes</h2>
+
+      <p class="q">¿Dónde se guardan mis datos?</p>
+      <p>Tus registros, suscripciones, ingresos y gastos fijos, estante, ahorros y demás datos se guardan solo en tu iPhone. No se envía nada a los servidores del desarrollador. Te recomendamos exportar una copia antes de cambiar de iPhone o eliminar la app.</p>
+
+      <p class="q">¿Cómo hago una copia y la restauro?</p>
+      <p>Ve a Ajustes → Copia y restauración → Exportar copia para crear un único archivo y guárdalo en la app Archivos, en iCloud Drive o donde prefieras. Para restaurar, elige Restaurar desde copia en la misma pantalla y selecciona el archivo.</p>
+      <p>Al restaurar, todos tus datos actuales se sustituyen por el contenido del archivo. Justo antes se guarda automáticamente una copia de tus datos actuales.</p>
+
+      <p class="q">¿Mis datos pasan a un iPhone nuevo?</p>
+      <p>Hay dos formas:</p>
+      <p>• Pasarlo todo: si configuras el iPhone nuevo con una copia de iCloud o con Inicio rápido, normalmente tus datos pasan junto con la app.<br>
+        • Usar un archivo: exporta una copia en tu iPhone actual y envíala al nuevo con AirDrop o iCloud Drive. En Yohaku, en el iPhone nuevo, elige Restaurar desde copia y selecciona el archivo.</p>
+
+      <p class="q">No recibo los avisos de las fechas de decisión</p>
+      <p>Comprueba que «Avisar en las fechas de decisión del estante» esté activado en Ajustes → Notificaciones y que las notificaciones estén permitidas en la app Ajustes del iPhone → Notificaciones → Yohaku. Aunque no haya aviso, los artículos que ya toca decidir aparecen arriba del todo en el estante.</p>
+
+      <p class="q">¿Puedo registrar desde Atajos o el botón Acción?</p>
+      <p>Sí. En la app Atajos, crea un atajo que abra la URL <code>yohaku:///add</code> para ir directamente a la pantalla de nuevo registro. Con <code>yohaku:///shelf-item</code> se abre «Añadir al estante».</p>
+      <p>Puedes asignar el atajo al botón Acción (en los modelos compatibles) o a los toques en la parte trasera, en la app Ajustes del iPhone → Accesibilidad → Tocar.</p>
+
+      <p class="q">¿Puedo añadir artículos al estante desde el botón de compartir de Safari o de apps de compras?</p>
+      <p>Sí, con un atajo creado en la app Atajos.</p>
+      <ol>
+        <li>Crea un atajo nuevo y haz que aparezca en la hoja para compartir. Permite que acepte URL y texto.</li>
+        <li>Añade la acción que codifica texto como URL y usa la entrada del atajo como entrada.</li>
+        <li>Añade la acción que abre una URL. Escribe <code>yohaku:///shelf-item?url=</code> y, justo después, el resultado del paso 2.</li>
+        <li>Ponle un nombre y guárdalo. Al elegir este atajo desde el botón de compartir, se abre «Añadir al estante» con la URL de la página del producto.</li>
+      </ol>
+      <p>El nombre del artículo no se rellena; escríbelo en esa pantalla.</p>
+
+      <p class="q">¿Puedo conectar una cuenta bancaria o una tarjeta de crédito?</p>
+      <p>No. Todo se introduce a mano y tus datos se guardan solo en tu dispositivo.</p>
+
+      <p class="q">¿Qué es Yohaku Pro?</p>
+      <p>Yohaku Pro está disponible como suscripción mensual o como pago único. Puedes comprarlo desde Yohaku Pro, en la parte superior de Ajustes. Incluye:</p>
+      <p>• Libretas ilimitadas<br>
+        • Estadísticas<br>
+        • Disponible por categoría<br>
+        • Widgets para la pantalla de inicio y la pantalla bloqueada<br>
+        • Exportación CSV<br>
+        • Precios del estante como tiempo de trabajo</p>
+
+      <p class="q">¿Cómo restauro mi compra?</p>
+      <p>Ve a Ajustes → Yohaku Pro → Restaurar compras. Inicia sesión con la misma cuenta de Apple que usaste para la compra.</p>
+
+      <p class="q">¿Cómo cancelo el plan mensual?</p>
+      <p>Ve a Ajustes → Yohaku Pro → Gestionar suscripción, o abre la app Ajustes del iPhone → tu nombre → Suscripciones. Si cancelas al menos 24 horas antes del final del periodo actual, no se renovará. Eliminar la app no cancela el plan.</p>
+      <p>Puedes usar Pro hasta que termine el periodo. Después, podrás seguir leyendo todos tus registros.</p>
+    </section>
+
+    <section data-lang="ko" lang="ko">
+      <p class="eyebrow">Yohaku</p>
+      <h1>지원</h1>
+
+      <p>쓴 돈이 아니라 남은 돈을 중심으로 보여 주는 가계부·구독 관리 앱 Yohaku를 이용해 주셔서 감사합니다. 질문, 오류 신고, 요청 사항은 아래 주소로 편하게 연락해 주세요.</p>
+
+      <div class="contact">
+        문의: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a><br>
+        <span class="note">답장까지 며칠이 걸릴 수 있습니다. 앱의 ‘설정’ → ‘이 앱에 대해’ → ‘의견 보내기’에서도 보낼 수 있습니다.</span>
+      </div>
+
+      <h2>자주 묻는 질문</h2>
+
+      <p class="q">Q. 데이터는 어디에 저장되나요?</p>
+      <p>기록, 구독, 고정 수지, 선반, 저금 등의 데이터는 모두 사용 중인 iPhone 안에만 저장됩니다. 개발자의 서버로 전송되지 않습니다. 기기를 바꾸거나 앱을 삭제하기 전에 백업을 내보내 두는 것을 권장합니다.</p>
+
+      <p class="q">Q. 백업과 복원은 어떻게 하나요?</p>
+      <p>‘설정’ → ‘백업과 복원’ → ‘백업 내보내기’에서 파일 하나를 만들어 ‘파일’ 앱이나 iCloud Drive 등에 저장할 수 있습니다. 복원은 같은 화면의 ‘백업에서 복원’에서 그 파일을 선택합니다.</p>
+      <p>복원하면 현재 데이터가 모두 파일의 내용으로 바뀝니다. 복원 직전에 현재 데이터의 사본을 자동으로 만들어 둡니다.</p>
+
+      <p class="q">Q. 새 iPhone으로 기록을 옮길 수 있나요?</p>
+      <p>두 가지 방법이 있습니다.</p>
+      <p>• iPhone 전체 옮기기: iCloud 백업이나 ‘빠른 시작’으로 새 iPhone을 설정하면 보통 앱의 기록도 함께 옮겨집니다.<br>
+        • 파일로 옮기기: 지금 쓰는 iPhone에서 백업을 내보내 AirDrop이나 iCloud Drive로 새 iPhone에 보냅니다. 새 iPhone의 Yohaku에서 ‘백업에서 복원’을 누르고 그 파일을 선택해 주세요.</p>
+
+      <p class="q">Q. 선반 결정일 알림이 오지 않아요</p>
+      <p>‘설정’ → ‘알림’의 ‘선반 결정일에 알림’이 켜져 있는지, iPhone의 ‘설정’ → ‘알림’ → ‘Yohaku’에서 알림이 허용되어 있는지 확인해 주세요. 알림이 없어도 결정할 때가 된 물건은 선반 맨 위에 표시됩니다.</p>
+
+      <p class="q">Q. 단축어나 동작 버튼으로 기록할 수 있나요?</p>
+      <p>네. ‘단축어’ 앱에서 URL <code>yohaku:///add</code> 를 여는 단축어를 만들면 바로 기록 화면을 열 수 있습니다. <code>yohaku:///shelf-item</code> 로 하면 ‘선반에 추가’가 열립니다.</p>
+      <p>만든 단축어는 동작 버튼(지원 모델만)이나 iPhone의 ‘설정’ → ‘손쉬운 사용’ → ‘터치’ → ‘뒷면 탭’에도 지정할 수 있습니다.</p>
+
+      <p class="q">Q. 쇼핑 앱이나 Safari의 공유 버튼으로 선반에 넣을 수 있나요?</p>
+      <p>‘단축어’ 앱에서 공유 버튼으로 쓸 수 있는 단축어를 하나 만들면 됩니다.</p>
+      <ol>
+        <li>새 단축어를 만들고 공유 시트에 표시되도록 설정합니다. 입력은 URL과 텍스트를 받도록 합니다.</li>
+        <li>텍스트를 URL 인코딩하는 동작을 추가하고, 입력으로 단축어 입력을 선택합니다.</li>
+        <li>URL을 여는 동작을 추가하고 <code>yohaku:///shelf-item?url=</code> 바로 뒤에 2번의 결과를 이어 붙입니다.</li>
+        <li>이름을 붙여 저장합니다. 이제 공유 버튼에서 이 단축어를 선택하면 상품 페이지의 URL이 입력된 ‘선반에 추가’가 열립니다.</li>
+      </ol>
+      <p>상품 이름은 입력되지 않으니 열린 화면에서 직접 입력해 주세요.</p>
+
+      <p class="q">Q. 은행 계좌나 신용카드와 연동할 수 있나요?</p>
+      <p>연동하지 않습니다. 모두 직접 입력하며, 데이터는 기기 안에만 저장됩니다.</p>
+
+      <p class="q">Q. Yohaku Pro란 무엇인가요?</p>
+      <p>월간 구독 또는 한 번 구매로 다음 기능을 쓸 수 있습니다. 구매는 앱의 ‘설정’ 맨 위에 있는 ‘Yohaku Pro’에서 할 수 있습니다.</p>
+      <p>• 가계부 무제한<br>
+        • 통계<br>
+        • 카테고리별 남은 예산<br>
+        • 홈 화면과 잠금 화면 위젯<br>
+        • CSV 내보내기<br>
+        • 선반의 가격을 일한 시간으로 보기</p>
+
+      <p class="q">Q. 구입 내역을 복원하고 싶어요</p>
+      <p>‘설정’ → ‘Yohaku Pro’ → ‘구입 내역 복원’에서 언제든지 복원할 수 있습니다. 구입할 때와 같은 Apple 계정으로 로그인해 주세요.</p>
+
+      <p class="q">Q. 월간 구독을 해지하고 싶어요</p>
+      <p>‘설정’ → ‘Yohaku Pro’ → ‘구독 관리’ 또는 iPhone의 ‘설정’ → 내 이름 → ‘구독’에서 해지할 수 있습니다. 현재 기간이 끝나기 최소 24시간 전에 해지하면 다음 갱신이 이루어지지 않습니다. 앱을 삭제하는 것만으로는 해지되지 않습니다.</p>
+      <p>해지해도 기간이 끝날 때까지 Pro를 쓸 수 있습니다. 그 후에도 지금까지의 기록은 그대로 볼 수 있습니다.</p>
+    </section>
+
+    <footer>
+      © 2026 Yohaku ・ <a id="other" href="./privacy.html">プライバシーポリシー / Privacy Policy</a> ・ <a id="terms" href="./terms.html">利用規約(EULA)</a> ・ <a id="legal" href="./tokusho.html">特定商取引法に基づく表記</a>
+    </footer>
+  </div>
+
+<script>
+  // 言語の切り替え(節に id を付けないのは、#de で開いたときにピルの下へ飛ばないため)。#ja のような URL の末尾、なければブラウザの言語、それもなければ英語。
+  (function () {
+    var codes = ["ja","en","fr","de","it","es","ko"];
+    var other = {"page":"./privacy.html","label":{"ja":"プライバシーポリシー","en":"Privacy Policy","fr":"Politique de confidentialité","de":"Datenschutzerklärung","it":"Informativa sulla privacy","es":"Política de privacidad","ko":"개인정보 처리방침"}};
+    // 利用規約と特定商取引法の表記は日本語だけのページ。リンクの名前だけ言語に合わせる
+    var more = {"terms":{"ja":"利用規約(EULA)","en":"Terms of Use (EULA)","fr":"Conditions d’utilisation (EULA)","de":"Nutzungsbedingungen (EULA)","it":"Termini d’uso (EULA)","es":"Condiciones de uso (EULA)","ko":"이용 약관 (EULA)"},"legal":{"ja":"特定商取引法に基づく表記","en":"Legal Notice (Japan)","fr":"Mentions légales (Japon)","de":"Rechtliche Hinweise (Japan)","it":"Note legali (Giappone)","es":"Aviso legal (Japón)","ko":"특정상거래법에 따른 표기 (일본)"}};
+    function pick() {
+      var h = location.hash.slice(1);
+      if (codes.indexOf(h) >= 0) return h;
+      var list = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i]).slice(0, 2).toLowerCase();
+        if (codes.indexOf(c) >= 0) return c;
+      }
+      return 'en';
+    }
+    function show(lang) {
+      document.documentElement.classList.add('js');
+      document.documentElement.lang = lang;
+      var secs = document.querySelectorAll('section');
+      for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].dataset.lang === lang);
+      var sel = document.getElementById('lang');
+      if (sel) sel.value = lang;
+      var h1 = document.querySelector('section.on h1');
+      if (h1) document.title = 'Yohaku – ' + h1.textContent;
+      var a = document.getElementById('other');
+      if (a) { a.href = other.page + '#' + lang; a.textContent = other.label[lang]; }
+      for (var k in more) document.getElementById(k).textContent = more[k][lang];
+    }
+    document.getElementById('lang').addEventListener('change', function (e) {
+      history.replaceState(null, '', '#' + e.target.value);
+      show(e.target.value);
+    });
+    window.addEventListener('hashchange', function () { show(pick()); });
+    show(pick());
+  })();
+</script>
 </body>
 </html>

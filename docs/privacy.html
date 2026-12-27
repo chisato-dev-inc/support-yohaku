@@ -1,65 +1,376 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>余白(Yohaku) - プライバシーポリシー</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohaku プライバシーポリシー / Privacy Policy / Confidentialité / Datenschutz / Privacy / Privacidad / 개인정보 처리방침</title>
+<style>
+  /* Yohaku は白と黒だけ(アプリの決まりと同じ)。ダークモードでは反転する */
+  :root { --text: #0a0a0a; --muted: #6b6b6b; --bg: #ffffff; --line: #e7e7e8; --card: #f4f4f5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f2f2f2; --muted: #9a9a9a; --bg: #0b0b0c; --line: #2a2a2c; --card: #1c1c1d; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", Meiryo, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+  .eyebrow { color: var(--muted); font-weight: 700; letter-spacing: .08em; font-size: 13px; margin: 0 0 4px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .updated { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  nav.lang { font-size: 14px; margin: 0 0 28px; color: var(--muted); }
+  h2 { font-size: 18px; margin: 34px 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--text); word-break: break-all; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--card); }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* 言語のボタン(今の言語を出し、押すと一覧から選ぶ。iPhone では純正の選択の一覧が出る)。JS が無いときはボタンを出さず、全部の言語を縦に並べる */
+  .langpick { display: none; position: relative; margin: 0 0 28px; }
+  .js .langpick { display: block; position: absolute; top: 40px; right: 22px; margin: 0; }
+  /* このページは上にアイコンが無いので、見出しをボタンの下まで下げる */
+  .js .wrap { padding-top: 96px; }
+  .langpick select { -webkit-appearance: none; appearance: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 38px 7px 16px; cursor: pointer; }
+  .langpick::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 2px solid var(--text); border-bottom: 2px solid var(--text); transform: rotate(45deg); pointer-events: none; }
+  section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
+  .js section { display: none; }
+  .js section.on { display: block; border-top: 0; margin-top: 0; padding-top: 0; }
+</style>
 </head>
 <body>
-  <h1>プライバシーポリシー</h1>
-  <p class="sub">余白(Yohaku)(最終更新日: 2026年9月20日)</p>
+  <div class="wrap">
+    <label class="langpick"><select id="lang" aria-label="Language / 言語"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="ko" lang="ko">한국어</option></select></label>
 
-  <p>「余白」(以下「本アプリ」)における、ユーザーの情報の取り扱いについて説明します。</p>
+    <section data-lang="ja" lang="ja">
+      <p class="eyebrow">Yohaku</p>
+      <h1>プライバシーポリシー</h1>
+      <p class="updated">最終更新日: 2026年12月27日</p>
 
-  <h2>1. 端末内で処理される情報</h2>
-  <p>
-    本アプリに入力された家計の記録(金額・カテゴリ・決済方法・メモ・タグ)、サブスクの登録内容、棚に入れた品物、月の予算、および各種の設定は、
-    お使いの端末内にのみ保存されます。開発者や第三者のサーバーに送信・保存されることはありません。
-  </p>
+      <p>Yohaku(以下「本アプリ」)は、家計簿とサブスク管理のアプリです。本アプリは、利用者のプライバシーを尊重し、その保護に努めます。本ポリシーは、本アプリが情報をどのように取り扱うかを説明します。</p>
 
-  <h2>2. バックアップファイルについて</h2>
-  <p>
-    設定の「バックアップを書き出す」で作られるファイルには、家計の記録がそのまま入ります。
-    保存先や共有先はユーザー自身が選び、本アプリがどこかへ自動で送信することはありません。
-    ファイルの取り扱いには、ご注意ください。
-  </p>
+      <h2>1. 収集する情報</h2>
+      <p>本アプリはアカウント登録を必要とせず、氏名・メールアドレスなど、個人を特定する情報を収集しません。家計の記録(金額・カテゴリ・決済方法・メモ・タグ)、サブスク、固定収支、棚に入れた品物、貯金の目標、予算、給与などの設定は、<strong>すべてお使いの端末の中にのみ保存</strong>され、開発者や外部のサーバーに送信されることはありません。</p>
 
-  <h2>3. 課金処理について</h2>
-  <p>
-    本アプリ内の課金(Pro の購入)は、Apple の決済システムを通じて処理されます。
-    また、購入状態の管理のために RevenueCat, Inc. のサービスを利用しており、
-    購入履歴および購入管理に必要な識別子が RevenueCat 社に送信されます。
-    氏名・メールアドレスなど、ユーザーを特定する情報は送信しません。
-    詳細は <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat のプライバシーポリシー</a> をご参照ください。
-  </p>
+      <h2>2. 書き出したファイル</h2>
+      <p>バックアップや CSV として書き出したファイルには、家計の記録がそのまま入ります。保存先や共有先は利用者自身が選び、本アプリがどこかへ自動で送信することはありません。ファイルの取り扱いにはご注意ください。</p>
 
-  <h2>4. 通知について</h2>
-  <p>
-    棚の判断日をお知らせする通知は、端末の中で予約されるローカル通知です。サーバーから送られる通知はありません。
-    通知の許可は、ユーザーが「知らせる」を選んだときにだけ求めます。
-  </p>
+      <h2>3. 通知</h2>
+      <p>棚の判断日やサブスクの請求日をお知らせするため、通知の許可を求めます。通知は端末の中で予約するもので、外部のサーバーを使いません。</p>
 
-  <h2>5. 広告・アクセス解析について</h2>
-  <p>
-    本アプリは、広告 SDK、アクセス解析(アナリティクス)SDK、クラッシュ収集 SDK を一切使用していません。
-    行動履歴の追跡や、第三者への広告目的でのデータ提供は行っておりません。
-  </p>
+      <h2>4. ウィジェット</h2>
+      <p>ホーム画面・ロック画面のウィジェットに今月の余白などを表示するため、表示に必要な情報を端末の中でアプリとウィジェットの間で受け渡します。外部に送信されることはありません。</p>
 
-  <h2>6. 情報の第三者提供</h2>
-  <p>法令に基づく場合を除き、取得した情報を本人の同意なく第三者に提供することはありません。</p>
+      <h2>5. 課金について</h2>
+      <p>アプリ内課金(Yohaku Pro)は、App Store(Apple)を通じて処理されます。購入状態の管理のため第三者のサービス「RevenueCat」を利用しており、購入の取引情報と匿名の識別子が、Pro の機能を使えるようにするためにのみ処理されます。これらの情報が個人の特定や広告の目的に使われることはありません。詳しくは各社のプライバシーポリシーをご確認ください。</p>
+      <p class="card">
+      ・Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      ・RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
 
-  <h2>7. お問い合わせ</h2>
-  <p>
-    本ポリシーに関するご質問は、下記のメールアドレスまでご連絡ください。
-    <br>
-    <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a>
-  </p>
+      <h2>6. 広告・トラッキング</h2>
+      <p>本アプリは広告を表示せず、利用者の行動を追跡(トラッキング)しません。アクセス解析やクラッシュ収集のツールも使用していません。</p>
 
-  <h2>8. 改定について</h2>
-  <p>本ポリシーの内容は、法令の変更やアプリの機能追加に伴い、変更される場合があります。変更後の内容は、このページに掲載した時点から効力を持ちます。</p>
+      <h2>7. 第三者への提供</h2>
+      <p>上記の課金の処理に必要な範囲と、法令に基づく場合を除き、本アプリが取得・保存する情報を、いかなる第三者にも提供・販売することはありません。</p>
 
-  <nav><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="tokusho.html">特定商取引法に基づく表記</a></nav>
-  <footer>&copy; 2026 余白(Yohaku)</footer>
+      <h2>8. お問い合わせ</h2>
+      <p>本ポリシーに関するご質問は、下記までご連絡ください。<br>
+      メール: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. 改定</h2>
+      <p>本ポリシーは、必要に応じて改定されることがあります。変更後の内容は、本ページに掲載した時点から効力を持ちます。重要な変更がある場合は、本ページ上で告知します。</p>
+    </section>
+
+    <section data-lang="en" lang="en">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 27, 2026</p>
+
+      <p>Yohaku (the "App") is a budget and subscription tracker. We respect your privacy and are committed to protecting it. This policy explains how the App handles information.</p>
+
+      <h2>1. Information We Collect</h2>
+      <p>The App doesn’t require an account and doesn’t collect personally identifiable information such as your name or email address. Your entries (amounts, categories, payment methods, notes, and tags), subscriptions, fixed income and costs, shelf items, savings goals, budgets, and settings such as your wage are <strong>stored only on your device</strong>. They are never sent to the developer or to any external server.</p>
+
+      <h2>2. Exported Files</h2>
+      <p>Files you export as a backup or CSV contain your records as they are. You choose where to save or share them, and the App never sends them anywhere automatically. Please handle these files with care.</p>
+
+      <h2>3. Notifications</h2>
+      <p>The App asks for permission to send notifications so it can let you know when a shelf item reaches its decision date or a subscription billing date is coming up. Notifications are scheduled on your device and don’t use any external server.</p>
+
+      <h2>4. Widgets</h2>
+      <p>To show information such as what you have left this month in widgets on the Home Screen and Lock Screen, the App shares the information needed for display between the App and its widgets on your device. This information is never sent outside your device.</p>
+
+      <h2>5. Purchases</h2>
+      <p>In-app purchases (Yohaku Pro) are processed through the App Store (Apple). To manage purchase status, the App uses a third-party service, RevenueCat. Purchase transaction information and an anonymous identifier are processed only to unlock Pro features. This information is never used to identify you or for advertising. For details, please see each company’s privacy policy.</p>
+      <p class="card">
+      • Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      • RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
+
+      <h2>6. Ads and Tracking</h2>
+      <p>The App doesn’t show ads and doesn’t track you. It doesn’t use any analytics or crash reporting tools.</p>
+
+      <h2>7. Sharing with Third Parties</h2>
+      <p>Except as needed to process purchases as described above or as required by law, we never share or sell any information the App obtains or stores to any third party.</p>
+
+      <h2>8. Contact</h2>
+      <p>If you have questions about this policy, please contact us at:<br>
+        Email: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. Changes</h2>
+      <p>We may update this policy as needed. Changes take effect when they are posted on this page. If there are significant changes, we will announce them on this page.</p>
+      <p class="updated">If there is any difference between versions, the Japanese version prevails.</p>
+    </section>
+
+    <section data-lang="fr" lang="fr">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Politique de confidentialité</h1>
+      <p class="updated">Dernière mise à jour : 27 décembre 2026</p>
+
+      <p>Yohaku (l’« App ») est une app de budget et de suivi des abonnements. Nous respectons votre vie privée et nous engageons à la protéger. Cette politique explique comment l’App traite les informations.</p>
+
+      <h2>1. Informations collectées</h2>
+      <p>L’App ne nécessite aucun compte et ne collecte aucune information permettant de vous identifier, comme votre nom ou votre adresse e-mail. Vos opérations (montants, catégories, moyens de paiement, notes et tags), vos abonnements, vos revenus et charges fixes, les articles de votre étagère, vos objectifs d’épargne, vos budgets et vos réglages, comme votre salaire, sont <strong>enregistrés uniquement sur votre appareil</strong>. Ils ne sont jamais envoyés au développeur ni à un serveur externe.</p>
+
+      <h2>2. Fichiers exportés</h2>
+      <p>Les fichiers exportés en sauvegarde ou en CSV contiennent vos données telles quelles. Vous choisissez où les enregistrer ou avec qui les partager, et l’App ne les envoie jamais automatiquement. Manipulez ces fichiers avec précaution.</p>
+
+      <h2>3. Notifications</h2>
+      <p>L’App demande l’autorisation d’envoyer des notifications pour vous prévenir lorsqu’un article de l’étagère arrive à sa date de décision ou qu’un abonnement va être facturé. Les notifications sont programmées sur votre appareil et n’utilisent aucun serveur externe.</p>
+
+      <h2>4. Widgets</h2>
+      <p>Pour afficher par exemple ce qu’il vous reste ce mois-ci dans les widgets de l’écran d’accueil et de l’écran verrouillé, l’App partage les informations nécessaires à l’affichage entre l’App et ses widgets, sur votre appareil. Ces informations ne quittent jamais votre appareil.</p>
+
+      <h2>5. Achats</h2>
+      <p>Les achats intégrés (Yohaku Pro) sont traités par l’App Store (Apple). Pour gérer l’état des achats, l’App utilise un service tiers, RevenueCat. Les informations de transaction et un identifiant anonyme sont traités uniquement pour débloquer les fonctions Pro. Ces informations ne sont jamais utilisées pour vous identifier ni à des fins publicitaires. Pour en savoir plus, consultez la politique de confidentialité de chaque société.</p>
+      <p class="card">
+      • Apple : <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      • RevenueCat : <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
+
+      <h2>6. Publicité et suivi</h2>
+      <p>L’App n’affiche pas de publicité et ne vous suit pas. Elle n’utilise aucun outil d’analyse ni de rapport de plantage.</p>
+
+      <h2>7. Partage avec des tiers</h2>
+      <p>Hormis ce qui est nécessaire au traitement des achats décrit ci-dessus ou exigé par la loi, nous ne partageons ni ne vendons jamais à des tiers les informations obtenues ou enregistrées par l’App.</p>
+
+      <h2>8. Contact</h2>
+      <p>Pour toute question sur cette politique, contactez-nous :<br>
+        E-mail : <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. Modifications</h2>
+      <p>Nous pouvons modifier cette politique si nécessaire. Les modifications prennent effet dès leur publication sur cette page. En cas de changement important, nous l’annoncerons sur cette page.</p>
+      <p class="updated">En cas de différence entre les versions, la version japonaise fait foi.</p>
+    </section>
+
+    <section data-lang="de" lang="de">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Datenschutzerklärung</h1>
+      <p class="updated">Zuletzt aktualisiert: 27. Dezember 2026</p>
+
+      <p>Yohaku (die „App“) ist eine App für Haushaltsbuch und Abos. Wir respektieren deine Privatsphäre und schützen sie. Diese Erklärung beschreibt, wie die App mit Informationen umgeht.</p>
+
+      <h2>1. Erhobene Informationen</h2>
+      <p>Die App benötigt kein Konto und erhebt keine Informationen, mit denen du identifiziert werden kannst, etwa deinen Namen oder deine E-Mail-Adresse. Deine Einträge (Beträge, Kategorien, Zahlungsarten, Notizen und Tags), Abos, fixen Einnahmen und Kosten, Artikel im Regal, Sparziele, Budgets und Einstellungen wie dein Lohn werden <strong>nur auf deinem Gerät gespeichert</strong>. Sie werden niemals an den Entwickler oder an einen externen Server gesendet.</p>
+
+      <h2>2. Exportierte Dateien</h2>
+      <p>Dateien, die du als Sicherung oder CSV exportierst, enthalten deine Einträge unverändert. Du entscheidest, wo du sie speicherst oder mit wem du sie teilst. Die App sendet sie nie automatisch. Geh mit diesen Dateien bitte sorgsam um.</p>
+
+      <h2>3. Mitteilungen</h2>
+      <p>Die App bittet um die Erlaubnis, Mitteilungen zu senden, damit sie dir den Entscheidungstag eines Artikels im Regal oder die bevorstehende Abbuchung eines Abos melden kann. Mitteilungen werden auf deinem Gerät geplant und nutzen keinen externen Server.</p>
+
+      <h2>4. Widgets</h2>
+      <p>Um zum Beispiel den Rest dieses Monats in Widgets auf dem Home- und Sperrbildschirm zu zeigen, tauscht die App die dafür nötigen Informationen auf deinem Gerät mit ihren Widgets aus. Diese Informationen verlassen dein Gerät nie.</p>
+
+      <h2>5. Käufe</h2>
+      <p>In-App-Käufe (Yohaku Pro) werden über den App Store (Apple) abgewickelt. Zur Verwaltung des Kaufstatus nutzt die App den Drittanbieterdienst RevenueCat. Transaktionsdaten und eine anonyme Kennung werden nur verarbeitet, um die Pro-Funktionen freizuschalten. Diese Informationen werden nie genutzt, um dich zu identifizieren, und nie für Werbung. Näheres findest du in der Datenschutzerklärung des jeweiligen Unternehmens.</p>
+      <p class="card">
+      • Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      • RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
+
+      <h2>6. Werbung und Tracking</h2>
+      <p>Die App zeigt keine Werbung und verfolgt dich nicht. Sie nutzt keine Analyse- oder Absturzberichtstools.</p>
+
+      <h2>7. Weitergabe an Dritte</h2>
+      <p>Außer soweit es für die oben beschriebene Kaufabwicklung nötig oder gesetzlich vorgeschrieben ist, geben oder verkaufen wir Informationen, die die App erhält oder speichert, niemals an Dritte.</p>
+
+      <h2>8. Kontakt</h2>
+      <p>Bei Fragen zu dieser Erklärung erreichst du uns hier:<br>
+        E-Mail: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. Änderungen</h2>
+      <p>Wir können diese Erklärung bei Bedarf anpassen. Änderungen gelten ab der Veröffentlichung auf dieser Seite. Wesentliche Änderungen kündigen wir auf dieser Seite an.</p>
+      <p class="updated">Bei Abweichungen zwischen den Fassungen gilt die japanische Fassung.</p>
+    </section>
+
+    <section data-lang="it" lang="it">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Informativa sulla privacy</h1>
+      <p class="updated">Ultimo aggiornamento: 27 dicembre 2026</p>
+
+      <p>Yohaku (l’«App») è un’app per il budget e gli abbonamenti. Rispettiamo la tua privacy e ci impegniamo a proteggerla. Questa informativa spiega come l’App tratta le informazioni.</p>
+
+      <h2>1. Informazioni raccolte</h2>
+      <p>L’App non richiede un account e non raccoglie informazioni che ti identificano, come il nome o l’indirizzo e-mail. Le voci (importi, categorie, metodi di pagamento, note e tag), gli abbonamenti, le entrate e spese fisse, gli articoli dello scaffale, gli obiettivi di risparmio, i budget e le impostazioni, come la paga, vengono <strong>salvati solo sul tuo dispositivo</strong>. Non vengono mai inviati allo sviluppatore né a server esterni.</p>
+
+      <h2>2. File esportati</h2>
+      <p>I file esportati come backup o CSV contengono i tuoi dati così come sono. Scegli tu dove salvarli o con chi condividerli, e l’App non li invia mai automaticamente. Gestisci questi file con attenzione.</p>
+
+      <h2>3. Notifiche</h2>
+      <p>L’App chiede il permesso di inviare notifiche per avvisarti quando un articolo dello scaffale arriva al giorno di decisione o si avvicina l’addebito di un abbonamento. Le notifiche vengono programmate sul tuo dispositivo e non usano server esterni.</p>
+
+      <h2>4. Widget</h2>
+      <p>Per mostrare, ad esempio, quanto ti resta questo mese nei widget della schermata Home e di blocco, l’App condivide le informazioni necessarie tra l’App e i suoi widget sul tuo dispositivo. Queste informazioni non lasciano mai il dispositivo.</p>
+
+      <h2>5. Acquisti</h2>
+      <p>Gli acquisti in-app (Yohaku Pro) sono gestiti dall’App Store (Apple). Per gestire lo stato degli acquisti, l’App usa un servizio di terze parti, RevenueCat. Le informazioni sulla transazione e un identificatore anonimo vengono trattati solo per sbloccare le funzioni Pro. Queste informazioni non vengono mai usate per identificarti né per la pubblicità. Per i dettagli, consulta l’informativa sulla privacy di ciascuna società.</p>
+      <p class="card">
+      • Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      • RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
+
+      <h2>6. Pubblicità e tracciamento</h2>
+      <p>L’App non mostra pubblicità e non ti traccia. Non usa strumenti di analisi né di segnalazione degli arresti anomali.</p>
+
+      <h2>7. Condivisione con terze parti</h2>
+      <p>Salvo quanto necessario per gestire gli acquisti come descritto sopra o richiesto dalla legge, non condividiamo né vendiamo mai a terzi le informazioni ottenute o salvate dall’App.</p>
+
+      <h2>8. Contatti</h2>
+      <p>Per domande su questa informativa, scrivici a:<br>
+        E-mail: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. Modifiche</h2>
+      <p>Possiamo aggiornare questa informativa quando necessario. Le modifiche valgono dalla pubblicazione su questa pagina. In caso di modifiche importanti, lo comunicheremo su questa pagina.</p>
+      <p class="updated">In caso di differenze tra le versioni, prevale la versione giapponese.</p>
+    </section>
+
+    <section data-lang="es" lang="es">
+      <p class="eyebrow">Yohaku</p>
+      <h1>Política de privacidad</h1>
+      <p class="updated">Última actualización: 27 de diciembre de 2026</p>
+
+      <p>Yohaku (la «App») es una app de presupuesto y suscripciones. Respetamos tu privacidad y nos comprometemos a protegerla. Esta política explica cómo trata la App la información.</p>
+
+      <h2>1. Información que recopilamos</h2>
+      <p>La App no requiere una cuenta y no recopila información que te identifique, como tu nombre o tu correo electrónico. Tus registros (importes, categorías, métodos de pago, notas y etiquetas), suscripciones, ingresos y gastos fijos, artículos del estante, objetivos de ahorro, presupuestos y ajustes, como tu sueldo, se <strong>guardan solo en tu dispositivo</strong>. Nunca se envían al desarrollador ni a ningún servidor externo.</p>
+
+      <h2>2. Archivos exportados</h2>
+      <p>Los archivos que exportas como copia o CSV contienen tus registros tal cual. Tú eliges dónde guardarlos o con quién compartirlos, y la App nunca los envía automáticamente. Trata estos archivos con cuidado.</p>
+
+      <h2>3. Notificaciones</h2>
+      <p>La App pide permiso para enviar notificaciones y avisarte cuando un artículo del estante llega a su fecha de decisión o se acerca el cobro de una suscripción. Las notificaciones se programan en tu dispositivo y no usan ningún servidor externo.</p>
+
+      <h2>4. Widgets</h2>
+      <p>Para mostrar, por ejemplo, lo que te queda este mes en los widgets de la pantalla de inicio y la pantalla bloqueada, la App comparte la información necesaria entre la App y sus widgets en tu dispositivo. Esta información nunca sale de tu dispositivo.</p>
+
+      <h2>5. Compras</h2>
+      <p>Las compras dentro de la app (Yohaku Pro) se procesan a través del App Store (Apple). Para gestionar el estado de las compras, la App usa un servicio de terceros, RevenueCat. La información de la transacción y un identificador anónimo se procesan solo para activar las funciones Pro. Esta información nunca se usa para identificarte ni con fines publicitarios. Para más detalles, consulta la política de privacidad de cada empresa.</p>
+      <p class="card">
+      • Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      • RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
+
+      <h2>6. Publicidad y rastreo</h2>
+      <p>La App no muestra anuncios ni te rastrea. No usa herramientas de análisis ni de informes de fallos.</p>
+
+      <h2>7. Cesión a terceros</h2>
+      <p>Salvo lo necesario para procesar las compras según lo descrito o lo que exija la ley, nunca compartimos ni vendemos a terceros la información que la App obtiene o guarda.</p>
+
+      <h2>8. Contacto</h2>
+      <p>Si tienes preguntas sobre esta política, escríbenos a:<br>
+        Correo: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. Cambios</h2>
+      <p>Podemos actualizar esta política cuando sea necesario. Los cambios se aplican desde su publicación en esta página. Si hay cambios importantes, lo anunciaremos en esta página.</p>
+      <p class="updated">En caso de diferencias entre versiones, prevalece la versión japonesa.</p>
+    </section>
+
+    <section data-lang="ko" lang="ko">
+      <p class="eyebrow">Yohaku</p>
+      <h1>개인정보 처리방침</h1>
+      <p class="updated">최종 업데이트: 2026년 12월 27일</p>
+
+      <p>Yohaku(이하 ‘본 앱’)는 가계부와 구독 관리 앱입니다. 본 앱은 이용자의 개인정보를 존중하고 보호하기 위해 노력합니다. 본 방침은 본 앱이 정보를 어떻게 다루는지 설명합니다.</p>
+
+      <h2>1. 수집하는 정보</h2>
+      <p>본 앱은 계정 등록이 필요 없으며, 이름이나 이메일 주소 등 개인을 식별하는 정보를 수집하지 않습니다. 가계 기록(금액, 카테고리, 결제 수단, 메모, 태그), 구독, 고정 수지, 선반에 넣은 물건, 저금 목표, 예산, 급여 등의 설정은 <strong>모두 사용 중인 기기 안에만 저장</strong>되며, 개발자나 외부 서버로 전송되지 않습니다.</p>
+
+      <h2>2. 내보낸 파일</h2>
+      <p>백업이나 CSV로 내보낸 파일에는 가계 기록이 그대로 들어 있습니다. 저장하거나 공유할 곳은 이용자가 직접 선택하며, 본 앱이 자동으로 어딘가에 전송하지 않습니다. 파일 취급에 주의해 주세요.</p>
+
+      <h2>3. 알림</h2>
+      <p>선반의 결정일이나 구독 결제일을 알려 드리기 위해 알림 권한을 요청합니다. 알림은 기기 안에서 예약되며 외부 서버를 사용하지 않습니다.</p>
+
+      <h2>4. 위젯</h2>
+      <p>홈 화면과 잠금 화면 위젯에 이번 달 남은 예산 등을 표시하기 위해, 표시에 필요한 정보를 기기 안에서 앱과 위젯이 주고받습니다. 외부로 전송되지 않습니다.</p>
+
+      <h2>5. 결제</h2>
+      <p>앱 내 구입(Yohaku Pro)은 App Store(Apple)를 통해 처리됩니다. 구입 상태를 관리하기 위해 제3자 서비스인 RevenueCat을 이용하며, 구입 거래 정보와 익명 식별자가 Pro 기능을 사용할 수 있게 하는 목적으로만 처리됩니다. 이 정보가 개인 식별이나 광고 목적으로 사용되지 않습니다. 자세한 내용은 각 회사의 개인정보 처리방침을 확인해 주세요.</p>
+      <p class="card">
+      • Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a><br>
+      • RevenueCat: <a href="https://www.revenuecat.com/privacy/">https://www.revenuecat.com/privacy/</a>
+      </p>
+
+      <h2>6. 광고와 추적</h2>
+      <p>본 앱은 광고를 표시하지 않으며 이용자의 행동을 추적하지 않습니다. 접속 분석이나 충돌 수집 도구도 사용하지 않습니다.</p>
+
+      <h2>7. 제3자 제공</h2>
+      <p>위의 결제 처리에 필요한 범위와 법령에 따른 경우를 제외하고, 본 앱이 취득하거나 저장하는 정보를 어떠한 제3자에게도 제공하거나 판매하지 않습니다.</p>
+
+      <h2>8. 문의</h2>
+      <p>본 방침에 관한 질문은 아래로 연락해 주세요.<br>
+        이메일: <a href="mailto:chisato.dev.inc@gmail.com">chisato.dev.inc@gmail.com</a></p>
+
+      <h2>9. 변경</h2>
+      <p>본 방침은 필요에 따라 변경될 수 있습니다. 변경된 내용은 이 페이지에 게시한 시점부터 효력이 있습니다. 중요한 변경이 있으면 이 페이지에서 알려 드립니다.</p>
+      <p class="updated">버전 간에 차이가 있는 경우 일본어판이 우선합니다.</p>
+    </section>
+
+    <footer>
+      © 2026 Yohaku ・ <a id="other" href="./index.html">サポート / Support</a> ・ <a id="terms" href="./terms.html">利用規約(EULA)</a> ・ <a id="legal" href="./tokusho.html">特定商取引法に基づく表記</a>
+    </footer>
+  </div>
+
+<script>
+  // 言語の切り替え(節に id を付けないのは、#de で開いたときにピルの下へ飛ばないため)。#ja のような URL の末尾、なければブラウザの言語、それもなければ英語。
+  (function () {
+    var codes = ["ja","en","fr","de","it","es","ko"];
+    var other = {"page":"./index.html","label":{"ja":"サポート","en":"Support","fr":"Assistance","de":"Support","it":"Assistenza","es":"Soporte","ko":"지원"}};
+    // 利用規約と特定商取引法の表記は日本語だけのページ。リンクの名前だけ言語に合わせる
+    var more = {"terms":{"ja":"利用規約(EULA)","en":"Terms of Use (EULA)","fr":"Conditions d’utilisation (EULA)","de":"Nutzungsbedingungen (EULA)","it":"Termini d’uso (EULA)","es":"Condiciones de uso (EULA)","ko":"이용 약관 (EULA)"},"legal":{"ja":"特定商取引法に基づく表記","en":"Legal Notice (Japan)","fr":"Mentions légales (Japon)","de":"Rechtliche Hinweise (Japan)","it":"Note legali (Giappone)","es":"Aviso legal (Japón)","ko":"특정상거래법에 따른 표기 (일본)"}};
+    function pick() {
+      var h = location.hash.slice(1);
+      if (codes.indexOf(h) >= 0) return h;
+      var list = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i]).slice(0, 2).toLowerCase();
+        if (codes.indexOf(c) >= 0) return c;
+      }
+      return 'en';
+    }
+    function show(lang) {
+      document.documentElement.classList.add('js');
+      document.documentElement.lang = lang;
+      var secs = document.querySelectorAll('section');
+      for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].dataset.lang === lang);
+      var sel = document.getElementById('lang');
+      if (sel) sel.value = lang;
+      var h1 = document.querySelector('section.on h1');
+      if (h1) document.title = 'Yohaku – ' + h1.textContent;
+      var a = document.getElementById('other');
+      if (a) { a.href = other.page + '#' + lang; a.textContent = other.label[lang]; }
+      for (var k in more) document.getElementById(k).textContent = more[k][lang];
+    }
+    document.getElementById('lang').addEventListener('change', function (e) {
+      history.replaceState(null, '', '#' + e.target.value);
+      show(e.target.value);
+    });
+    window.addEventListener('hashchange', function () { show(pick()); });
+    show(pick());
+  })();
+</script>
 </body>
 </html>
